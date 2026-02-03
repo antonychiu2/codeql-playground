@@ -1,0 +1,8 @@
+{
+  "path": "/stopPod",
+  "httpMethod": "POST",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": "{\"pod_id\": \"abc123\"}"
+}

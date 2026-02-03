@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>de.muenchen.oss.digiwf</groupId>
+        <artifactId>digiwf-parent</artifactId>
+        <version>1.9.0-SNAPSHOT</version>
+        <relativePath>../digiwf-parent</relativePath>
+    </parent>
+
+    <artifactId>digiwf-connector</artifactId>
+    <packaging>pom</packaging>
+    <description>Workflow Engine Connector used by DigiWF</description>
+
+    <properties>
+        <okhttp.version>4.12.0</okhttp.version>
+        <camunda.version>7.20.0</camunda.version>
+    </properties>
+
+    <modules>
+        <module>digiwf-connector-starter</module>
+        <module>digiwf-camunda-connector-service</module>
+        <module>digiwf-camunda-rest-connector-starter</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- DigiWF -->
+            <dependency>
+                <groupId>de.muenchen.oss.digiwf</groupId>
+                <artifactId>digiwf-json-serialization-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>de.muenchen.oss.digiwf</groupId>
+                <artifactId>digiwf-json-serialization-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>de.muenchen.oss.digiwf</groupId>
+                <artifactId>digiwf-spring-logging-and-tracing</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.camunda.bpm</groupId>
+                <artifactId>camunda-bom</artifactId>
+                <version>${camunda.version}</version>
+                <scope>import</scope>
+                <type>pom</type>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+</project>

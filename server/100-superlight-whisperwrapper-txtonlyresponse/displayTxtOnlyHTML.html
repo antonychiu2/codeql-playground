@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket SuperFast Light Transcription Client</title>
+    <script type="text/javascript">
+        var ws;
+        var heartbeatInterval;
+
+        function scrollToBottom() {
+            console.log("Attempting to scroll to the bottom.");  // Debugging statement
+            const tableContainer = document.getElementById('tableContainer');
+            tableContainer.scrollTop = tableContainer.scrollHeight;
+        }
+	    
+        function connectWebSocket() {
+            // Connect to WebSocket server
+            ws = new WebSocket("ws://3.22.47.41:8766/");
+            ws.onopen = function() {
+                console.log("Connected to the server");
+                
+                // Start the heartbeat interval when the connection opens
+                heartbeatInterval = setInterval(function() {
+                    console.log("Sending heartbeat");  // Debugging statement
+		    
+                    ws.send(JSON.stringify({'heartbeat': 'ping'}));
+                }, 5000); // 5 seconds
+            };
+
+            ws.onmessage = function(event) {
+                //console.log("Received a message from the server.");  // Debugging statement
+            
+                // Parse received JSON message
+                var data = JSON.parse(event.data);
+                //console.log("Parsed data:", data);  // Debugging statement
+            
+                // Check if this is a heartbeat message
+                if (data.heartbeat) {
+                    console.log("Received a heartbeat message.");  // Debugging statement
+                    return;
+                }
+            
+                // Extract and parse the 'file_info' content
+                if (data.file_info) {
+                    //console.log("Received 'file_info' key.");  // Debugging statement
+            
+                    var fileInfo = JSON.parse(data.file_info);
+                    //console.log("Parsed 'file_info':", fileInfo);  // Debugging statement
+            
+                    var filename = fileInfo.filename;
+                    var transcribedMessage = fileInfo.transcribed_message;
+            
+                    //console.log("Filename:", filename);  // Debugging statement
+                    //console.log("Transcribed Message:", transcribedMessage);  // Debugging statement
+            
+                    // Update the transcription table
+                    updateTranscriptionTable(transcribedMessage, filename, "your_S3_bucket_name");
+                    //console.log("Updated the transcription table.");  // Debugging statement
+                } else {
+                    console.log("Did not receive 'file_info' key.");  // Debugging statement
+                }
+            };
+
+            ws.onclose = function() {
+                console.log("Connection is closed");
+
+                // Clear the heartbeat interval when the connection closes
+                clearInterval(heartbeatInterval);
+            };
+        }
+
+        async function updateTranscriptionTable(transcribedText, source_audio_fileName, source_audio_bucket) {
+            console.log("in UpdateTranscription Table"); 
+
+            // Get table body element
+            const tableBody = document.getElementById('transcriptionBody');
+
+            // Create a new row and cells
+            const newRow = tableBody.insertRow();
+            const cell1 = newRow.insertCell(0);
+          
+            // Set the transcribed text in the first cell
+
+            cell1.innerHTML = transcribedText;
+
+            console.log("in UpdateTranscription Table 1"); 
+          
+            // Create audio and source elements for the second cell
+            const audioElement = document.createElement('audio');
+            const sourceElement = document.createElement('source');
+
+            console.log("in UpdateTranscription Table 2"); 
+          
+            // Enable audio controls
+            audioElement.controls = true;
+          
+            console.log("in UpdateTranscription Table 3"); 
+            // Scroll to the bottom
+            scrollToBottom();
+            console.log("in UpdateTranscription Table 4"); 
+            // Scroll to the newly added row
+
+            newRow.scrollIntoView({behavior: "smooth"});
+            console.log("in UpdateTranscription Table 5"); 
+        }
+ 
+    </script>
+</head>
+
+<body onload="connectWebSocket()">
+    <h1>WebSocket S3 Client</h1>
+
+    <div id="tableContainer" style="height: 400px; overflow-y: auto;">
+      <table id="transcriptionTable">
+        <thead>
+          <tr>
+            <th>Transcribed Text</th>
+            <th>Play Audio</th>
+          </tr>
+        </thead>
+        <tbody id="transcriptionBody">
+          <!-- Rows will be added here dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+       <!-- Scroll to the bottom -->
+       document.addEventListener("DOMContentLoaded", function() {
+         window.scrollTo(0, document.body.scrollHeight);
+       });
+    </script>
+</body>
+</html>
+

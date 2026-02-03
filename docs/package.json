@@ -1,0 +1,21 @@
+{
+  "name": "digiwf-docs",
+  "description": "Documentation of the DigiWF automation platform",
+  "main": "index.js",
+  "repository": "https://github.com/it-at-m/digiwf-core.git/digiwf",
+  "scripts": {
+    "dev": "cross-env NODE_OPTIONS=--openssl-legacy-provider vuepress dev src",
+    "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider vuepress build src"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "markdown-it-footnote": "^4.0.0",
+    "vuepress": "^1.9.10"
+  },
+  "dependencies": {
+    "@vuepress/plugin-back-to-top": "^1.9.10",
+    "@vuepress/plugin-medium-zoom": "^1.9.10",
+    "vuepress-plugin-mermaidjs": "^1.9.1"
+  }
+}

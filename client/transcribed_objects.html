@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket S3 Client</title>
+    <script type="text/javascript">
+        var ws;
+        var heartbeatInterval;
+
+        function connectWebSocket() {
+            // Connect to WebSocket server
+            ws = new WebSocket("ws://3.22.47.41:8766/");
+
+            ws.onopen = function() {
+                console.log("Connected to the server");
+
+                // Start heartbeat
+                heartbeatInterval = setInterval(function() {
+                    ws.send(JSON.stringify({'heartbeat': 'ping'}));
+                }, 5000); // Send heartbeat every 5 seconds
+            };
+
+            ws.onmessage = async function(event) {
+                // Parse received JSON message
+                var data = JSON.parse(event.data);
+
+                if (data.heartbeat) {
+                    // Heartbeat message, do nothing
+                    return;
+                }
+
+                const new_file_content = data.new_file_content;
+
+                // Update UI with new message
+                const table = document.getElementById('messageTable');
+                const row = table.insertRow(-1);
+                const cell1 = row.insertCell(0);
+
+                cell1.innerHTML = new_file_content; // Displaying the content directly
+            };
+
+
+            ws.onclose = function() {
+                console.log("Connection is closed");
+                clearInterval(heartbeatInterval);
+            };
+        }
+    </script>
+</head>
+<body onload="connectWebSocket()">
+    <h1>WebSocket S3 Client</h1>
+    <table id="messageTable">
+        <tr>
+            <th>Message</th>
+        </tr>
+    </table>
+</body>
+</html>
+
+

@@ -1,0 +1,27 @@
+id: engine
+author: Simon Zambrovski
+realm: ${SSO_REALM}
+changes:
+  - addSimpleClient:
+      clientId: ${SSO_ENGINE_CLIENT_ID}
+      secret: ${SSO_ENGINE_CLIENT_SECRET}
+      publicClient: false
+      redirectUris:
+        - http://localhost:39146/*
+        - http://localhost:8082/*
+        - http://localhost:8083/*
+        - http://localhost:8084/*
+  - addRole:
+      clientId: ${SSO_ENGINE_CLIENT_ID}
+      clientRole: true
+      name: clientrole_deployer
+      description: Can deploy, assigns BACKEND_DEPLOY_RESOURCE authority on other stages then local.
+  - addRole:
+      clientId: ${SSO_ENGINE_CLIENT_ID}
+      clientRole: true
+      name: admin
+      description: Can import user task from the engine to Polyflow.
+  - assignRoleToClient:
+      roleClientId: ${SSO_ENGINE_CLIENT_ID}
+      role: admin
+      clientId: ${SSO_TASK_CLIENT_ID}

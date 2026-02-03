@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button id="start">Start</button>
+<button id="stop">Stop</button>
+<br>
+<br>
+<label for="timeInterval">Sound Clip Length (ms):</label>
+<br>
+<br>
+<input id="timeInterval" type="number" value="10000">
+<br>
+<br>
+<label for="urlInput">Upload URL:</label>
+<input id="urlInput" type="text" value="http://34.212.240.25:5000/upload">
+<br>
+<br>
+<button id="update">Update</button>
+
+<script>
+let chunks = [];
+let mediaRecorder;
+let intervalId;
+let shouldContinueRecording = false;
+let uploadURL = document.getElementById('urlInput').value;
+let timeInterval = parseInt(document.getElementById('timeInterval').value);
+
+document.getElementById('update').onclick = () => {
+  uploadURL = document.getElementById('urlInput').value;
+  timeInterval = parseInt(document.getElementById('timeInterval').value);
+};
+
+document.getElementById('start').onclick = () => {
+  shouldContinueRecording = true;
+  navigator.mediaDevices.getUserMedia({ audio: true })
+  .then(stream => {
+    mediaRecorder = new MediaRecorder(stream);
+
+    mediaRecorder.start();
+
+    mediaRecorder.ondataavailable = e => {
+      chunks.push(e.data);
+
+      if (mediaRecorder.state == 'recording') {
+        mediaRecorder.stop();
+      }
+    };
+
+    mediaRecorder.onstop = e => {
+      let blob = new Blob(chunks, { 'type' : 'audio/flac' });
+      chunks = [];
+
+      let formData = new FormData();
+      formData.append('audio', blob);
+
+      fetch(uploadURL, { method: 'POST', body: formData }) 
+
+      if (stream.active && shouldContinueRecording) {
+        mediaRecorder.start();
+      }
+    };
+
+    intervalId = setInterval(() => {
+      if (mediaRecorder.state == 'recording') {
+        mediaRecorder.stop();
+      }
+    }, timeInterval);  // stop recording every timeInterval
+  })
+  .catch(err => console.error('getUserMedia error', err));
+};
+
+document.getElementById('stop').onclick = () => {
+  shouldContinueRecording = false;
+  if (mediaRecorder && mediaRecorder.state == 'recording') {
+    mediaRecorder.stop();
+  }
+  if (intervalId) {
+    clearInterval(intervalId);
+  }
+};
+</script>
+
+</body>
+</html>

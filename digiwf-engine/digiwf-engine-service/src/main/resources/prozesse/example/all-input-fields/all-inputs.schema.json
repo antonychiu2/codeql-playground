@@ -1,0 +1,863 @@
+{
+  "key": "all-inputs",
+  "schema": {
+    "type": "object",
+    "x-display": "tabs",
+    "allOf": [
+      {
+        "key": "sectionKey1",
+        "title": "Startseite",
+        "type": "object",
+        "description": "Beschreibung der Startseite",
+        "x-options": {
+          "sectionsTitlesClasses": []
+        },
+        "allOf": [
+          {
+            "containerType": "group",
+            "title": "Einfache Eingabefelder",
+            "description": "",
+            "key": "28656bcf-8add-4f52-a0b1-4d3b68696f3a",
+            "x-options": {
+              "childrenClass": "pl-0"
+            },
+            "properties": {
+              "FormField_text": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "text",
+                "title": "Textfield",
+                "type": "string"
+              },
+              "FormField_textarea": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "textarea",
+                "title": "Textarea",
+                "x-display": "textarea",
+                "type": "string"
+              },
+              "FormField_integer": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "integer",
+                "title": "Number",
+                "type": "integer"
+              },
+              "FormField_number": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "number",
+                "title": "Floating Number",
+                "type": "number"
+              },
+              "FormField_boolean": {
+                "fieldType": "boolean",
+                "title": "Checkbox",
+                "type": "boolean",
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                }
+              },
+              "FormField_date": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "x-rules": [
+                  "required"
+                ],
+                "fieldType": "date",
+                "x-display": "custom-date-input",
+                "title": "Date",
+                "type": "string",
+                "format": "date"
+              },
+              "FormField_time": {
+                "fieldType": "time",
+                "x-display": "custom-time-input",
+                "title": "Time",
+                "type": "string",
+                "format": "time",
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  },
+                  "timePickerProps": {
+                    "format": "24hr"
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "x-rules": [
+                  "required"
+                ]
+              },
+              "FormField_select": {
+                "fieldType": "select",
+                "title": "Select",
+                "type": "string",
+                "key": "66e6c72f-2fbd-4ed4-9dd5-d27f567f88db",
+                "anyOf": [
+                  {
+                    "title": "1",
+                    "const": "1"
+                  },
+                  {
+                    "title": "2",
+                    "const": "2"
+                  },
+                  {
+                    "title": "3",
+                    "const": "3"
+                  }
+                ],
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12,
+                    "messages": {}
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "x-rules": []
+              },
+              "FormField_multiselect": {
+                "fieldType": "multiselect",
+                "title": "Multiselect",
+                "type": "array",
+                "key": "7cf743b5-436f-4225-a77b-d9685e314029",
+                "default": [],
+                "items": {
+                  "anyOf": [
+                    {
+                      "title": "1",
+                      "const": "1"
+                    },
+                    {
+                      "title": "2",
+                      "const": "2"
+                    },
+                    {
+                      "title": "3",
+                      "const": "3"
+                    }
+                  ],
+                  "type": "string"
+                },
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12,
+                    "messages": {}
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "x-rules": []
+              },
+              "FormField_file": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "x-rules": [
+                  "requiredObject"
+                ],
+                "fieldType": "file",
+                "title": "Files",
+                "x-display": "custom-multi-file-input",
+                "type": "object",
+                "filePath": "test",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "FormField_file_Validation": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "file",
+                "title": "Files with validation",
+                "x-display": "custom-multi-file-input",
+                "type": "object",
+                "filePath": "test",
+                "x-rules": [
+                  "requiredObject"
+                ],
+                "maxFiles": 4,
+                "maxFileSize": 1,
+                "maxTotalSize": 2,
+                "accept": "application/pdf,image/png",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "FormField_switch": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "switch",
+                "title": "Switch",
+                "x-display": "switch",
+                "default": false,
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "containerType": "group",
+            "title": "Komplexe Eingabefelder",
+            "description": "",
+            "key": "53ca6289-8ef2-41d5-8e07-0aee07b08c2d",
+            "x-options": {
+              "childrenClass": "pl-0"
+            },
+            "properties": {
+              "FormField_user-input": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "x-rules": [
+                  "required"
+                ],
+                "fieldType": "user-input",
+                "title": "Benutzerauswahl",
+                "x-display": "custom-user-input",
+                "type": "string"
+              },
+              "FormField_multi-user-input": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "x-rules": [
+                  "required"
+                ],
+                "minItems": 1,
+                "fieldType": "multi-user-input",
+                "title": "Mehrfache Benutzerauswahl",
+                "x-display": "custom-multi-user-input",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "FormField_array": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": false
+                },
+                "fieldType": "array",
+                "title": "List",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "FormField_markdown": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "markdown",
+                "title": "Markdown",
+                "type": "string",
+                "x-display": "markdown"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "title": "zweite Seite",
+        "description": "",
+        "type": "object",
+        "key": "d3cf9903-dfd1-4da2-8ffa-4a6406bd63aa",
+        "x-options": {
+          "sectionsTitlesClasses": [
+            "d-none"
+          ]
+        },
+        "allOf": [
+          {
+            "containerType": "group",
+            "title": "Einfache Eingaben",
+            "description": "",
+            "key": "534104a2-82e1-42c0-a4de-3b1c262c6a87",
+            "x-options": {
+              "childrenClass": "pl-0"
+            },
+            "properties": {
+              "FormField_text2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "text",
+                "title": "Textfield",
+                "type": "string"
+              },
+              "FormField_textarea2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "textarea",
+                "title": "Textarea",
+                "x-display": "textarea",
+                "type": "string"
+              },
+              "FormField_integer2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "integer",
+                "title": "Number",
+                "type": "integer"
+              },
+              "FormField_number2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "number",
+                "title": "Floating Number",
+                "type": "number"
+              },
+              "FormField_boolean2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "boolean",
+                "title": "Checkbox",
+                "default": false,
+                "type": "boolean"
+              },
+              "FormField_date2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "date",
+                "x-display": "custom-date-input",
+                "title": "Date",
+                "type": "string",
+                "format": "date"
+              },
+              "FormField_time2": {
+                "fieldType": "time",
+                "x-display": "custom-time-input",
+                "title": "Time",
+                "type": "string",
+                "format": "time",
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  },
+                  "timePickerProps": {
+                    "format": "24hr"
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                }
+              },
+              "FormField_select2": {
+                "fieldType": "select",
+                "title": "Select",
+                "type": "string",
+                "key": "6b301e4c-f2c4-4276-9699-3142d811cfe1",
+                "anyOf": [
+                  {
+                    "title": "A",
+                    "const": "A"
+                  },
+                  {
+                    "title": "B",
+                    "const": "B"
+                  },
+                  {
+                    "title": "C",
+                    "const": "C"
+                  }
+                ],
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12,
+                    "messages": {}
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "x-rules": []
+              },
+              "FormField_multiselect2": {
+                "fieldType": "multiselect",
+                "title": "Multiselect",
+                "type": "array",
+                "key": "547ecf94-e001-4140-9a59-4bf25295275f",
+                "default": [],
+                "items": {
+                  "anyOf": [
+                    {
+                      "title": "A",
+                      "const": "A"
+                    },
+                    {
+                      "title": "B",
+                      "const": "B"
+                    },
+                    {
+                      "title": "C",
+                      "const": "C"
+                    }
+                  ],
+                  "type": "string"
+                },
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12,
+                    "messages": {}
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "x-rules": []
+              },
+              "FormField_file2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "file",
+                "title": "Files",
+                "x-display": "custom-multi-file-input",
+                "type": "object",
+                "filePath": "test2",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "integer"
+                  }
+                }
+              },"FormField_file_Validation2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "file",
+                "title": "Files with validation",
+                "x-display": "custom-multi-file-input",
+                "type": "object",
+                "filePath": "test",
+                "x-rules": [],
+                "maxFiles": 4,
+                "maxFileSize": 1,
+                "maxTotalSize": 2,
+                "accept": "application/pdf,image/png",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "FormField_switch2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "switch",
+                "title": "Switch",
+                "x-display": "switch",
+                "default": false,
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "containerType": "group",
+            "title": "komplexe Eingaben",
+            "description": "",
+            "key": "d96bd57a-d428-44e5-8fca-eeb542f91948",
+            "x-options": {
+              "childrenClass": "pl-0"
+            },
+            "properties": {
+              "FormField_user-input2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "user-input",
+                "title": "Benutzerauswahl",
+                "x-display": "custom-user-input",
+                "type": "string"
+              },
+              "FormField_multi-user-input2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "multi-user-input",
+                "title": "Mehrfache Benutzerauswahl",
+                "x-display": "custom-multi-user-input",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "FormField_array2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": false
+                },
+                "fieldType": "array",
+                "title": "List",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "FormField_markdown2": {
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "fieldType": "markdown",
+                "title": "Markdown",
+                "type": "string",
+                "x-display": "markdown"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "key": "sectionKey3",
+        "title": "Objektlisten",
+        "type": "object",
+        "description": "Reiter für Tests von Objektlisten",
+        "x-options": {
+          "sectionsTitlesClasses": []
+        },
+        "allOf": [
+          {
+            "containerType": "group",
+            "title": "Objects",
+            "description": "",
+            "key": "28656bcf-8add-4f52-a0b1-4d3b68696f3a",
+            "x-options": {
+              "childrenClass": "pl-0"
+            },
+            "properties": {
+              "FormField_object": {
+                "key": "FormField_object",
+                "fieldType": "object",
+                "title": "Object with textfield and number input",
+                "type": "object",
+                "additionalProperties": false,
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12,
+                    "messages": {}
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": true
+                },
+                "properties": {
+                  "FormField_object_integer": {
+                    "x-options": {
+                      "fieldColProps": {
+                        "cols": 12,
+                        "sm": 12
+                      }
+                    },
+                    "x-props": {
+                      "outlined": true,
+                      "dense": true
+                    },
+                    "fieldType": "integer",
+                    "title": "Number",
+                    "type": "integer"
+                  },
+                  "FormField_object_text": {
+                    "x-options": {
+                      "fieldColProps": {
+                        "cols": 12,
+                        "sm": 12
+                      }
+                    },
+                    "x-props": {
+                      "outlined": true,
+                      "dense": true
+                    },
+                    "fieldType": "text",
+                    "title": "Textfield",
+                    "type": "string"
+                  }
+                }
+              },
+              "FormField_arrayObject": {
+                "key": "FormField_arrayObject",
+                "fieldType": "arrayObject",
+                "title": "Object List with 2 text fields",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FormField_arrayObject_text": {
+                      "x-options": {
+                        "fieldColProps": {
+                          "cols": 12,
+                          "sm": 12
+                        }
+                      },
+                      "x-props": {
+                        "outlined": true,
+                        "dense": true
+                      },
+                      "fieldType": "text",
+                      "title": "Textfield",
+                      "type": "string"
+                    },
+                    "FormField_arrayObject_text2": {
+                      "x-options": {
+                        "fieldColProps": {
+                          "cols": 12,
+                          "sm": 12
+                        }
+                      },
+                      "x-props": {
+                        "outlined": true,
+                        "dense": true
+                      },
+                      "fieldType": "text",
+                      "title": "Textfield",
+                      "type": "string"
+                    }
+                  }
+                },
+                "x-options": {
+                  "fieldColProps": {
+                    "cols": 12,
+                    "sm": 12,
+                    "messages": {}
+                  }
+                },
+                "x-props": {
+                  "outlined": true,
+                  "dense": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
