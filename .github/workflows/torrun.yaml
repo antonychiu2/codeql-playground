@@ -63,7 +63,7 @@ jobs:
             }
 
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Install application and dependencies
         run: yes | ./deploy-scripts/global_install.sh localhost
